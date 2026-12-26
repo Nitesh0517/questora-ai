@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Warm Editorial Studio — Light Default (Humanized, craft-forward) */
+  --bg-page: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f2eee6;
+  --border-subtle: #e6e0d5;
+  --border-strong: #cfc7b8;
+  --text-primary: #171512;
+  --text-secondary: #514b42;
+  --text-muted: #7a7266;
+  --brand: #de4a24;
+  --brand-hover: #c53b18;
+  --brand-soft: #fdf0ec;
+  --sage: #1d6a50;
+  --sage-soft: #e9f4ef;
+  --ochre: #a86400;
+  --ochre-soft: #fbf2e1;
+}
+
+.dark {
+  /* Warm Obsidian — Dark (No generic navy-purple neon!) */
+  --bg-page: #12110f;
+  --bg-surface: #1b1916;
+  --bg-surface-muted: #24211d;
+  --border-subtle: #2e2a25;
+  --border-strong: #423d35;
+  --text-primary: #f5f2eb;
+  --text-secondary: #c5bdb0;
+  --text-muted: #8f8678;
+  --brand: #f26841;
+  --brand-hover: #ff7a54;
+  --brand-soft: rgba(242, 104, 65, 0.14);
+  --sage: #4eb892;
+  --sage-soft: rgba(78, 184, 146, 0.14);
+  --ochre: #ebb452;
+  --ochre-soft: rgba(235, 180, 82, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.card-editorial {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.125rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-editorial-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 34px -20px rgba(23, 21, 18, 0.22);
+  transform: translateY(-2px);
+}
+
+.dark .card-editorial-hover:hover {
+  box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.72);
+}
+
+.btn-ember {
+  background-color: var(--brand);
+  color: #ffffff;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-ember:hover {
+  background-color: var(--brand-hover);
+  box-shadow: 0 10px 24px -12px rgba(222, 74, 36, 0.65);
+}
+.btn-ember:active {
+  transform: translateY(1px);
+}
+
+.btn-ink {
+  background-color: #171512;
+  color: #faf8f4;
+  transition: opacity 0.15s ease;
+}
+.dark .btn-ink {
+  background-color: #f5f2eb;
+  color: #171512;
+}
+.btn-ink:hover {
+  opacity: 0.88;
+}
+
+.paper-dots {
+  background-image: radial-gradient(rgba(23, 21, 18, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.dark .paper-dots {
+  background-image: radial-gradient(rgba(245, 242, 235, 0.05) 1px, transparent 1px);
+}
+
+/* Tactile geometric event cover posters */
+.poster-ember {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(255, 214, 165, 0.45), transparent 52%),
+    linear-gradient(135deg, #b83214 0%, #de4a24 52%, #291812 100%);
+}
+.poster-sage {
+  background:
+    radial-gradient(circle at 18% 82%, rgba(167, 243, 208, 0.35), transparent 55%),
+    linear-gradient(135deg, #104231 0%, #1d6a50 52%, #0e1e18 100%);
+}
+.poster-ochre {
+  background:
+    radial-gradient(circle at 80% 78%, rgba(254, 240, 138, 0.4), transparent 54%),
+    linear-gradient(135deg, #7a4202 0%, #bd710c 52%, #23180b 100%);
+}
+.poster-ink {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(242, 104, 65, 0.35), transparent 52%),
+    linear-gradient(135deg, #171512 0%, #342f28 55%, #1c1915 100%);
+}
+
+@keyframes liftIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-lift {
+  animation: liftIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(122, 114, 102, 0.32);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 114, 102, 0.52);
+}
